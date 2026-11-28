@@ -66,11 +66,10 @@ We observe that a lot of our customers (32 %) are **lost** or **hibernating** (t
 ### Refresh the report from a new checkout
 
 1. Open [customer_segmentation.pbix](output/customer_segmentation.pbix) in Power BI Desktop and select **Transform data**.
-2. Under **Manage Parameters**, create a required **Text** parameter named `RfmCsvPath`. Set its current value to the full path of `output/rfm_asia.csv` in your checkout. The batch command and notebook both write to this file by default.
-3. Select the existing `rfm` query, open **Advanced Editor**, and replace its contents with [rfm.pq](output/rfm.pq). The Power Query reads the 11-column UTF-8 export and keeps customer IDs as text.
-4. Select **Close & Apply**, then **Refresh**. With the checked-in CSV, confirm the `rfm` table loads 16,569 rows and the country and segment visuals populate. Save the report. When opening that saved report from another checkout, update `RfmCsvPath` to the new CSV location.
+2. Under **Manage Parameters**, select the existing `RfmCsvPath` parameter and set **Current Value** to the full path of `output/rfm_asia.csv` in your checkout. The batch command and notebook both write to this file by default.
+3. Select **Close & Apply**, then **Refresh**. With the checked-in CSV, confirm that the `rfm` table contains 16,569 rows in **Table view** and that the country and segment visuals populate. Save the report to retain your local path.
 
-The replacement query is tracked as source. The bundled PBIX requires the one-time edit above.
+The bundled report already contains the parameterized query. Its [Power Query source](output/rfm.pq) reads the 11-column UTF-8 export and keeps customer IDs as text.
 
 ### User Manual
 
