@@ -45,6 +45,14 @@ The [notebook](code/customer_segmentation_asia.ipynb) calls the same Python modu
 
 Run the regression tests with `.venv\Scripts\python.exe -m unittest discover -s tests -v`.
 
+## Sales input and scoring rules
+
+- The input uses semicolons and requires `country`, `id`, `week.year`, `revenue`, and `units`. Use two uppercase letters for country and an ID that starts with a letter or digit and contains only ASCII letters, digits, periods, underscores, or hyphens. IDs stay as text, so `001` and `1` identify different customers. Revenue uses a comma decimal separator and units are signed whole numbers.
+- `week.year` uses Monday-based calendar weeks (`%W`), with week 1 beginning on the first Monday of the year. Week 53 is accepted only when its Monday falls in that year. The cutoff defaults to the day after the latest parsed sales week. Use `--as-of YYYY-MM-DD` for historical runs. The scoring window includes the day 365 days before the cutoff and excludes the cutoff itself.
+- Each row counts as one order because the source has no order ID. Identical-looking rows are counted separately. Negative-revenue rows reduce net spend and also count toward order frequency and recency, preserving the published results. With a reliable transaction-type field, review whether returns should contribute to purchase activity.
+- The output includes customer-country pairs with activity in the window. The **lost** segment contains low-scoring profiles within that population. Customers with no in-window rows are absent. A win-back list for those customers needs a historical customer list and an explicit inactivity rule.
+- Quintiles are calculated across all customer-country pairs. Equal metric values receive equal scores, which can leave score buckets uneven. The combined frequency and monetary score rounds down before the segment lookup. Verify that revenue is in a common currency before using global monetary comparisons across markets.
+
 # Front-end
 
 The front-end of this project consists in a **Power BI dashboard** that processes the CSV resulting from executing the previous Python code, and visualizes the results in a pleasing dashboard. That dashboard then can be shared with multiple colleagues in the different countries of the company. You can access that file [here](output/customer_segmentation.pbix) for exploring it.

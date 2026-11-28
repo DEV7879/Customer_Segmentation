@@ -1,6 +1,8 @@
 """Generate the customer segmentation CSV used by Power BI."""
 
 import argparse
+import warnings
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -11,42 +13,78 @@ DEFAULT_INPUT = PROJECT_ROOT / "data" / "sales_asia.csv"
 DEFAULT_OUTPUT = PROJECT_ROOT / "output" / "rfm_asia.csv"
 LOOKBACK_DAYS = 365
 SCORE_QUANTILES = (0.2, 0.4, 0.6, 0.8)
-SEGMENT_MAP = {
-    r"22": "hibernating",
-    r"[1-2][1-2]": "lost",
-    r"15": "can't lose",
-    r"[1-2][3-5]": "at risk",
-    r"3[1-2]": "about to sleep",
-    r"33": "need attention",
-    r"55": "champions",
-    r"[3-5][4-5]": "loyal customers",
-    r"41": "promising",
-    r"51": "new customers",
-    r"[4-5][2-3]": "potential loyalists",
+SALES_COLUMNS = {"country", "id", "week.year", "revenue", "units"}
+# Each row is a recency score. Entries run from combined score 1 through 5.
+SEGMENTS = {
+    1: ("lost", "lost", "at risk", "at risk", "can't lose"),
+    2: ("lost", "hibernating", "at risk", "at risk", "at risk"),
+    3: ("about to sleep", "about to sleep", "need attention", "loyal customers", "loyal customers"),
+    4: ("promising", "potential loyalists", "potential loyalists", "loyal customers", "loyal customers"),
+    5: ("new customers", "potential loyalists", "potential loyalists", "loyal customers", "champions"),
 }
 
 
 def load_sales(input_path: Path) -> pd.DataFrame:
     """Read sales and convert each year-week value to its Monday."""
-    sales = pd.read_csv(input_path, sep=";", decimal=",", dtype={"week.year": str})
-    parts = sales["week.year"].str.split(".", expand=True)
-    sales["date"] = pd.to_datetime(parts[1] + parts[0] + "-1", format="%Y%W-%w")
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", pd.errors.ParserWarning)
+            sales = pd.read_csv(input_path, sep=";", dtype=str, keep_default_na=False, index_col=False)
+    except pd.errors.EmptyDataError as exc:
+        raise ValueError("Sales CSV is empty.") from exc
+    except pd.errors.ParserWarning as exc:
+        raise ValueError("Sales CSV contains a row with unexpected fields.") from exc
+    missing = SALES_COLUMNS.difference(sales.columns)
+    if missing:
+        raise ValueError(f"Missing sales columns: {', '.join(sorted(missing))}.")
+    if sales.empty:
+        raise ValueError("Sales CSV contains no orders.")
+
+    for column, pattern in (("country", r"[A-Z]{2}"), ("id", r"[A-Za-z0-9][A-Za-z0-9_.-]*")):
+        sales[column] = sales[column].str.strip()
+        if not sales[column].str.fullmatch(pattern).fillna(False).all():
+            raise ValueError(f"Invalid {column} in sales CSV.")
+
+    for column, pattern in (("revenue", r"[+-]?[0-9]+(?:,[0-9]+)?"), ("units", r"[+-]?[0-9]+")):
+        values = sales[column].str.strip()
+        if not values.str.fullmatch(pattern).fillna(False).all():
+            raise ValueError(f"Invalid {column} in sales CSV.")
+        sales[column] = pd.to_numeric(values.str.replace(",", ".", regex=False))
+
+    parts = sales["week.year"].str.strip().str.extract(r"^([0-9]{1,2})\.([0-9]{4})$")
+    week = parts[0].str.zfill(2)
+    year = parts[1]
+    week_key = year + week
+    dates = pd.to_datetime(week_key + "-1", format="%Y%W-%w", errors="coerce")
+    if not (week.between("01", "53") & dates.dt.strftime("%Y%W").eq(week_key)).fillna(False).all():
+        raise ValueError("Invalid week.year in sales CSV. Use a valid Monday-based week (01–53) and year.")
+    sales["date"] = dates
     return sales.drop(columns="week.year").rename(columns={"revenue": "monetary"})
 
 
-def segment_customers(sales: pd.DataFrame) -> pd.DataFrame:
+def segment_customers(sales: pd.DataFrame, *, as_of: date | None = None) -> pd.DataFrame:
     """Aggregate and score customer-country pairs in the latest sales window."""
-    as_of = sales["date"].max() + pd.Timedelta(days=1)
-    start = as_of - pd.Timedelta(days=LOOKBACK_DAYS)
-    orders = sales.loc[sales["date"].ge(start)].copy()
-    orders["days_since_purchase"] = (as_of - orders["date"]).dt.days
+    if sales.empty:
+        raise ValueError("Sales data contains no orders.")
+    cutoff = pd.Timestamp(as_of) if as_of is not None else sales["date"].max() + pd.Timedelta(days=1)
+    start = cutoff - pd.Timedelta(days=LOOKBACK_DAYS)
+    orders = sales.loc[sales["date"].between(start, cutoff, inclusive="left")].copy()
+    if orders.empty:
+        raise ValueError("No orders fall within the scoring window.")
+    orders["days_since_purchase"] = (cutoff - orders["date"]).dt.days
     rfm = orders.groupby(["country", "id"], as_index=False).agg(
         recency=("days_since_purchase", "min"),
         frequency=("date", "size"),
         monetary=("monetary", "sum"),
     )
     rfm = rfm[["id", "country", "recency", "frequency", "monetary"]]
-    rfm = rfm.sort_values(["id", "country"], ignore_index=True)
+    ids = rfm["id"]
+    if ids.str.fullmatch(r"[0-9]+").all():
+        # Keep numeric ordering for the historical file without converting IDs to numbers.
+        rfm = rfm.assign(id_sort=ids.str.zfill(int(ids.str.len().max())))
+        rfm = rfm.sort_values(["id_sort", "id", "country"], ignore_index=True).drop(columns="id_sort")
+    else:
+        rfm = rfm.sort_values(["id", "country"], ignore_index=True)
 
     for metric, score in (("recency", "r"), ("frequency", "f"), ("monetary", "m")):
         values = rfm[metric]
@@ -56,8 +94,7 @@ def segment_customers(sales: pd.DataFrame) -> pd.DataFrame:
 
     rfm["rfm_score"] = rfm["r"].astype(str) + rfm["f"].astype(str) + rfm["m"].astype(str)
     rfm["fm"] = (rfm["f"] + rfm["m"]) // 2
-    segment_code = rfm["r"].astype(str) + rfm["fm"].astype(str)
-    rfm["segment"] = segment_code.replace(SEGMENT_MAP, regex=True)
+    rfm["segment"] = [SEGMENTS[r][fm - 1] for r, fm in zip(rfm["r"], rfm["fm"], strict=True)]
     return rfm
 
 
@@ -70,13 +107,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT, help="Sales CSV path")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="RFM CSV path")
+    parser.add_argument("--as-of", type=date.fromisoformat, help="Exclusive scoring cutoff (YYYY-MM-DD)")
     args = parser.parse_args()
 
     if args.input.resolve() == args.output.resolve():
         parser.error("Input and output must be different files.")
 
     try:
-        rfm = segment_customers(load_sales(args.input))
+        rfm = segment_customers(load_sales(args.input), as_of=args.as_of)
         write_rfm(rfm, args.output)
     except (OSError, ValueError, KeyError) as exc:
         parser.exit(1, f"Could not generate the RFM CSV: {exc}\n")
