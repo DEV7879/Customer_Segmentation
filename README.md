@@ -27,18 +27,23 @@ Using a dataset that contains **sales orders** in a period of time, we will use 
 
 # Requirements
 
-We'll use the [Google Colaboratory](https://colab.research.google.com/) Jupyter notebook environment (free), with Python 3.7 or higher, and [Microsoft Power BI Desktop](https://powerbi.microsoft.com/en-us/downloads/) application (free download, Windows only).
+The batch command was tested on Python 3.14.4 on Windows with the versions in [requirements.txt](requirements.txt). From the repository root in PowerShell, create a virtual environment and install the batch dependencies:
 
-### Python packages
+```powershell
+py -3.14 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe code/rfm.py
+```
 
-* numpy
-* pandas
-* math
-* datetime
-* dataprep
-* matplotlib
+The command reads `data/sales_asia.csv` and regenerates `output/rfm_asia.csv`. Both default paths are resolved from the repository, so the command can also run from another directory when invoked by its full path. Use `--input` and `--output` to select other files. Relative override paths are resolved from the current directory.
 
+```powershell
+.venv\Scripts\python.exe code/rfm.py --input data/sales_asia.csv --output output/rfm_preview.csv
+```
 
+The [notebook](code/customer_segmentation_asia.ipynb) calls the same Python module. Open it in Jupyter with a kernel using the batch environment and start Jupyter from the repository root or `code/`. Matplotlib is optional for the notebook charts. The batch command requires neither Jupyter nor Matplotlib.
+
+Run the regression tests with `.venv\Scripts\python.exe -m unittest discover -s tests -v`.
 
 # Front-end
 
@@ -53,7 +58,7 @@ We observe that a lot of our customers (32 %) are **lost** or **hibernating** (t
 ### Refresh the report from a new checkout
 
 1. Open [customer_segmentation.pbix](output/customer_segmentation.pbix) in Power BI Desktop and select **Transform data**.
-2. Under **Manage Parameters**, create a required **Text** parameter named `RfmCsvPath`. Set its current value to the full path of `output/rfm_asia.csv` in your checkout. The notebook writes `rfm_asia.csv` to its working directory, so place a newly generated CSV at the parameter path before refreshing.
+2. Under **Manage Parameters**, create a required **Text** parameter named `RfmCsvPath`. Set its current value to the full path of `output/rfm_asia.csv` in your checkout. The batch command and notebook both write to this file by default.
 3. Select the existing `rfm` query, open **Advanced Editor**, and replace its contents with [rfm.pq](output/rfm.pq). The Power Query reads the 11-column UTF-8 export and keeps customer IDs as text.
 4. Select **Close & Apply**, then **Refresh**. With the checked-in CSV, confirm the `rfm` table loads 16,569 rows and the country and segment visuals populate. Save the report. When opening that saved report from another checkout, update `RfmCsvPath` to the new CSV location.
 
