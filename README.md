@@ -50,6 +50,15 @@ The front-end of this project consists in a **Power BI dashboard** that processe
 
 We observe that a lot of our customers (32 %) are **lost** or **hibernating** (they have a few orders from long ago). However, 28 % of our customers are either **champions** or **loyal customers**, meaning they spend the most and frequently. A segment to take care is **can't lose**, second segment with highest revenue, comprised of customers who used to spend a lot but have not returned in a while.
 
+### Refresh the report from a new checkout
+
+1. Open [customer_segmentation.pbix](output/customer_segmentation.pbix) in Power BI Desktop and select **Transform data**.
+2. Under **Manage Parameters**, create a required **Text** parameter named `RfmCsvPath`. Set its current value to the full path of `output/rfm_asia.csv` in your checkout. The notebook writes `rfm_asia.csv` to its working directory, so place a newly generated CSV at the parameter path before refreshing.
+3. Select the existing `rfm` query, open **Advanced Editor**, and replace its contents with [rfm.pq](output/rfm.pq). The Power Query reads the 11-column UTF-8 export and keeps customer IDs as text.
+4. Select **Close & Apply**, then **Refresh**. With the checked-in CSV, confirm the `rfm` table loads 16,569 rows and the country and segment visuals populate. Save the report. When opening that saved report from another checkout, update `RfmCsvPath` to the new CSV location.
+
+The replacement query is tracked as source. The bundled PBIX requires the one-time edit above.
+
 ### User Manual
 
 We can share the dashboard with our country sales managers so they can be **guided to the customer id's on the different segments** and **take specific actions on them**. Let's view an example: my Chinese colleague needs to be guided on what customers to contact next to **improve customer retention** or to **increase sales**. They would just need to open this dashboard, click on country (top right) and then on customer segment **need attention** or **at risk**, to have a specific list of customers, ordered by revenue spent in the last 365 days. (An unedited dataset would also include customer names and contact details, which in this case have been omitted for privacy reasons).
