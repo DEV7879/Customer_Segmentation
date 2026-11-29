@@ -1,6 +1,7 @@
 """Generate the customer segmentation CSV used by Power BI."""
 
 import argparse
+import json
 import warnings
 from datetime import date
 from pathlib import Path
@@ -62,12 +63,16 @@ def load_sales(input_path: Path) -> pd.DataFrame:
     return sales.drop(columns="week.year").rename(columns={"revenue": "monetary"})
 
 
-def segment_customers(sales: pd.DataFrame, *, as_of: date | None = None) -> pd.DataFrame:
-    """Aggregate and score customer-country pairs in the latest sales window."""
+def scoring_window(sales: pd.DataFrame, as_of: date | None) -> tuple[pd.Timestamp, pd.Timestamp]:
     if sales.empty:
         raise ValueError("Sales data contains no orders.")
     cutoff = pd.Timestamp(as_of) if as_of is not None else sales["date"].max() + pd.Timedelta(days=1)
-    start = cutoff - pd.Timedelta(days=LOOKBACK_DAYS)
+    return cutoff - pd.Timedelta(days=LOOKBACK_DAYS), cutoff
+
+
+def segment_customers(sales: pd.DataFrame, *, as_of: date | None = None) -> pd.DataFrame:
+    """Aggregate and score customer-country pairs in the selected sales window."""
+    start, cutoff = scoring_window(sales, as_of)
     orders = sales.loc[sales["date"].between(start, cutoff, inclusive="left")].copy()
     if orders.empty:
         raise ValueError("No orders fall within the scoring window.")
@@ -103,6 +108,22 @@ def write_rfm(rfm: pd.DataFrame, output_path: Path) -> None:
     rfm.to_csv(output_path, encoding="utf-8", index=False, float_format="%.2f")
 
 
+def metadata_path(output_path: Path) -> Path:
+    return output_path.with_name(output_path.name + ".metadata.json")
+
+
+def write_report_metadata(sales: pd.DataFrame, output_path: Path, *, as_of: date | None = None) -> None:
+    """Record the source week and date boundaries separately from the report refresh time."""
+    start, cutoff = scoring_window(sales, as_of)
+    latest_week = sales.loc[sales["date"].between(start, cutoff, inclusive="left"), "date"].max()
+    metadata = {
+        "latest_sales_week": latest_week.date().isoformat(),
+        "window_start": start.date().isoformat(),
+        "window_cutoff_exclusive": cutoff.date().isoformat(),
+    }
+    metadata_path(output_path).write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT, help="Sales CSV path")
@@ -110,12 +131,14 @@ def main() -> None:
     parser.add_argument("--as-of", type=date.fromisoformat, help="Exclusive scoring cutoff (YYYY-MM-DD)")
     args = parser.parse_args()
 
-    if args.input.resolve() == args.output.resolve():
-        parser.error("Input and output must be different files.")
+    if args.input.resolve() in {args.output.resolve(), metadata_path(args.output).resolve()}:
+        parser.error("The input must differ from the CSV and metadata output paths.")
 
     try:
-        rfm = segment_customers(load_sales(args.input), as_of=args.as_of)
+        sales = load_sales(args.input)
+        rfm = segment_customers(sales, as_of=args.as_of)
         write_rfm(rfm, args.output)
+        write_report_metadata(sales, args.output, as_of=args.as_of)
     except (OSError, ValueError, KeyError) as exc:
         parser.exit(1, f"Could not generate the RFM CSV: {exc}\n")
 

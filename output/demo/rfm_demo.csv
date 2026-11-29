@@ -1,0 +1,241 @@
+id,country,recency,frequency,monetary,r,f,m,rfm_score,fm,segment
+DEMO-001,AU,36,3,4819,5,1,1,511,1,new customers
+DEMO-001,JP,99,4,6342,4,1,2,412,1,promising
+DEMO-001,SG,232,15,27889,2,5,5,255,5,at risk
+DEMO-002,AU,99,9,12105,4,3,3,433,3,potential loyalists
+DEMO-002,JP,323,6,4458,1,2,1,121,1,lost
+DEMO-002,SG,260,14,20109,2,4,5,245,4,at risk
+DEMO-003,AU,316,7,14430,1,2,4,124,3,at risk
+DEMO-003,JP,134,6,10205,4,2,3,423,2,potential loyalists
+DEMO-003,SG,113,6,9009,4,2,2,422,2,potential loyalists
+DEMO-004,AU,232,6,13844,2,2,4,224,3,at risk
+DEMO-004,JP,148,15,16960,3,5,4,354,4,loyal customers
+DEMO-004,SG,218,1,3440,2,1,1,211,1,lost
+DEMO-005,AU,239,2,2778,2,1,1,211,1,lost
+DEMO-005,JP,155,9,12086,3,3,3,333,3,need attention
+DEMO-005,SG,344,8,8731,1,3,2,132,2,lost
+DEMO-006,AU,295,12,20071,1,4,5,145,4,at risk
+DEMO-006,JP,302,9,7422,1,3,2,132,2,lost
+DEMO-006,SG,127,6,11224,4,2,3,423,2,potential loyalists
+DEMO-007,AU,36,1,580,5,1,1,511,1,new customers
+DEMO-007,JP,120,15,27203,4,5,5,455,5,loyal customers
+DEMO-007,SG,337,5,7083,1,2,2,122,2,lost
+DEMO-008,AU,71,10,12570,4,3,3,433,3,potential loyalists
+DEMO-008,JP,323,4,6037,1,1,2,112,1,lost
+DEMO-008,SG,22,1,1680,5,1,1,511,1,new customers
+DEMO-009,AU,358,1,3608,1,1,1,111,1,lost
+DEMO-009,JP,190,5,6609,3,2,2,322,2,about to sleep
+DEMO-009,SG,288,3,4744,1,1,1,111,1,lost
+DEMO-010,AU,218,14,22993,2,4,5,245,4,at risk
+DEMO-010,JP,211,12,12320,2,4,3,243,3,at risk
+DEMO-010,SG,141,11,9339,3,4,3,343,3,need attention
+DEMO-011,AU,92,6,11305,4,2,3,423,2,potential loyalists
+DEMO-011,JP,141,15,27095,3,5,5,355,5,loyal customers
+DEMO-011,SG,120,12,11372,4,4,3,443,3,potential loyalists
+DEMO-012,AU,239,12,27000,2,4,5,245,4,at risk
+DEMO-012,JP,127,14,27620,4,4,5,445,4,loyal customers
+DEMO-012,SG,106,2,4828,4,1,1,411,1,promising
+DEMO-013,AU,141,16,19142,3,5,5,355,5,loyal customers
+DEMO-013,JP,337,16,17873,1,5,4,154,4,at risk
+DEMO-013,SG,43,4,3127,5,1,1,511,1,new customers
+DEMO-014,AU,260,3,3318,2,1,1,211,1,lost
+DEMO-014,JP,64,14,22683,5,4,5,545,4,loyal customers
+DEMO-014,SG,302,1,1334,1,1,1,111,1,lost
+DEMO-015,AU,295,4,10193,1,1,3,113,2,lost
+DEMO-015,JP,281,5,9013,1,2,2,122,2,lost
+DEMO-015,SG,155,8,9355,3,3,3,333,3,need attention
+DEMO-016,AU,22,15,17773,5,5,4,554,4,loyal customers
+DEMO-016,JP,120,12,9158,4,4,3,443,3,potential loyalists
+DEMO-016,SG,36,12,12673,5,4,3,543,3,potential loyalists
+DEMO-017,AU,246,7,6519,2,2,2,222,2,hibernating
+DEMO-017,JP,344,7,11969,1,2,3,123,2,lost
+DEMO-017,SG,113,10,14028,4,3,4,434,3,potential loyalists
+DEMO-018,AU,155,4,1544,3,1,1,311,1,about to sleep
+DEMO-018,JP,211,15,17481,2,5,4,254,4,at risk
+DEMO-018,SG,323,13,20211,1,4,5,145,4,at risk
+DEMO-019,AU,92,12,9409,4,4,3,443,3,potential loyalists
+DEMO-019,JP,253,9,14307,2,3,4,234,3,at risk
+DEMO-019,SG,204,12,11817,3,4,3,343,3,need attention
+DEMO-020,AU,246,10,9938,2,3,3,233,3,at risk
+DEMO-020,JP,295,14,20489,1,4,5,145,4,at risk
+DEMO-020,SG,148,11,8509,3,4,2,342,3,need attention
+DEMO-021,AU,316,10,14650,1,3,4,134,3,at risk
+DEMO-021,JP,295,6,7838,1,2,2,122,2,lost
+DEMO-021,SG,246,16,22145,2,5,5,255,5,at risk
+DEMO-022,AU,29,5,13414,5,2,3,523,2,potential loyalists
+DEMO-022,JP,22,11,14783,5,4,4,544,4,loyal customers
+DEMO-022,SG,169,14,21511,3,4,5,345,4,loyal customers
+DEMO-023,AU,197,2,6636,3,1,2,312,1,about to sleep
+DEMO-023,JP,36,10,16881,5,3,4,534,3,potential loyalists
+DEMO-023,SG,92,9,8327,4,3,2,432,2,potential loyalists
+DEMO-024,AU,176,7,8179,3,2,2,322,2,about to sleep
+DEMO-024,JP,246,3,5662,2,1,2,212,1,lost
+DEMO-024,SG,246,14,20122,2,4,5,245,4,at risk
+DEMO-025,AU,197,14,24204,3,4,5,345,4,loyal customers
+DEMO-025,JP,64,6,5935,5,2,2,522,2,potential loyalists
+DEMO-025,SG,288,10,12830,1,3,3,133,3,at risk
+DEMO-026,AU,274,4,3584,1,1,1,111,1,lost
+DEMO-026,JP,92,15,24526,4,5,5,455,5,loyal customers
+DEMO-026,SG,1,8,15002,5,3,4,534,3,potential loyalists
+DEMO-027,AU,134,7,8477,4,2,2,422,2,potential loyalists
+DEMO-027,JP,106,7,13154,4,2,3,423,2,potential loyalists
+DEMO-027,SG,155,16,21182,3,5,5,355,5,loyal customers
+DEMO-028,AU,253,12,18757,2,4,5,245,4,at risk
+DEMO-028,JP,169,2,1039,3,1,1,311,1,about to sleep
+DEMO-028,SG,246,13,22481,2,4,5,245,4,at risk
+DEMO-029,AU,15,2,889,5,1,1,511,1,new customers
+DEMO-029,JP,141,9,13565,3,3,4,334,3,need attention
+DEMO-029,SG,15,12,12705,5,4,3,543,3,potential loyalists
+DEMO-030,AU,344,2,4724,1,1,1,111,1,lost
+DEMO-030,JP,85,12,16657,4,4,4,444,4,loyal customers
+DEMO-030,SG,134,12,17325,4,4,4,444,4,loyal customers
+DEMO-031,AU,43,1,4792,5,1,1,511,1,new customers
+DEMO-031,JP,351,8,11947,1,3,3,133,3,at risk
+DEMO-031,SG,57,10,10792,5,3,3,533,3,potential loyalists
+DEMO-032,AU,260,7,11257,2,2,3,223,2,hibernating
+DEMO-032,JP,225,8,8167,2,3,2,232,2,hibernating
+DEMO-032,SG,176,6,4083,3,2,1,321,1,about to sleep
+DEMO-033,AU,50,14,21027,5,4,5,545,4,loyal customers
+DEMO-033,JP,281,10,11226,1,3,3,133,3,at risk
+DEMO-033,SG,316,8,18288,1,3,4,134,3,at risk
+DEMO-034,AU,267,5,7116,1,2,2,122,2,lost
+DEMO-034,JP,211,14,19401,2,4,5,245,4,at risk
+DEMO-034,SG,120,5,5228,4,2,2,422,2,potential loyalists
+DEMO-035,AU,134,15,20512,4,5,5,455,5,loyal customers
+DEMO-035,JP,246,3,4517,2,1,1,211,1,lost
+DEMO-035,SG,183,9,17166,3,3,4,334,3,need attention
+DEMO-036,AU,176,1,738,3,1,1,311,1,about to sleep
+DEMO-036,JP,260,10,16557,2,3,4,234,3,at risk
+DEMO-036,SG,15,3,3056,5,1,1,511,1,new customers
+DEMO-037,AU,43,2,2782,5,1,1,511,1,new customers
+DEMO-037,JP,253,6,3450,2,2,1,221,1,lost
+DEMO-037,SG,211,14,18007,2,4,4,244,4,at risk
+DEMO-038,AU,43,3,7536,5,1,2,512,1,new customers
+DEMO-038,JP,176,3,3921,3,1,1,311,1,about to sleep
+DEMO-038,SG,204,10,14335,3,3,4,334,3,need attention
+DEMO-039,AU,197,13,10063,3,4,3,343,3,need attention
+DEMO-039,JP,155,5,4624,3,2,1,321,1,about to sleep
+DEMO-039,SG,43,7,11135,5,2,3,523,2,potential loyalists
+DEMO-040,AU,50,4,5587,5,1,2,512,1,new customers
+DEMO-040,JP,127,14,19079,4,4,5,445,4,loyal customers
+DEMO-040,SG,239,1,228,2,1,1,211,1,lost
+DEMO-041,AU,106,3,5684,4,1,2,412,1,promising
+DEMO-041,JP,281,8,7561,1,3,2,132,2,lost
+DEMO-041,SG,211,9,21042,2,3,5,235,4,at risk
+DEMO-042,AU,197,10,6491,3,3,2,332,2,about to sleep
+DEMO-042,JP,351,15,22342,1,5,5,155,5,can't lose
+DEMO-042,SG,64,1,1620,5,1,1,511,1,new customers
+DEMO-043,AU,134,1,482,4,1,1,411,1,promising
+DEMO-043,JP,22,2,3890,5,1,1,511,1,new customers
+DEMO-043,SG,204,10,8449,3,3,2,332,2,about to sleep
+DEMO-044,AU,274,14,15688,1,4,4,144,4,at risk
+DEMO-044,JP,36,5,5870,5,2,2,522,2,potential loyalists
+DEMO-044,SG,218,13,20575,2,4,5,245,4,at risk
+DEMO-045,AU,99,11,15411,4,4,4,444,4,loyal customers
+DEMO-045,JP,274,1,1676,1,1,1,111,1,lost
+DEMO-045,SG,71,8,4949,4,3,2,432,2,potential loyalists
+DEMO-046,AU,134,10,12485,4,3,3,433,3,potential loyalists
+DEMO-046,JP,36,4,4370,5,1,1,511,1,new customers
+DEMO-046,SG,253,7,10802,2,2,3,223,2,hibernating
+DEMO-047,AU,29,9,11955,5,3,3,533,3,potential loyalists
+DEMO-047,JP,106,1,953,4,1,1,411,1,promising
+DEMO-047,SG,211,14,28469,2,4,5,245,4,at risk
+DEMO-048,AU,64,16,19836,5,5,5,555,5,champions
+DEMO-048,JP,141,8,6813,3,3,2,332,2,about to sleep
+DEMO-048,SG,99,12,16840,4,4,4,444,4,loyal customers
+DEMO-049,AU,36,10,9765,5,3,3,533,3,potential loyalists
+DEMO-049,JP,64,15,34047,5,5,5,555,5,champions
+DEMO-049,SG,288,10,13262,1,3,3,133,3,at risk
+DEMO-050,AU,162,11,13714,3,4,4,344,4,loyal customers
+DEMO-050,JP,162,5,8834,3,2,2,322,2,about to sleep
+DEMO-050,SG,92,14,15694,4,4,4,444,4,loyal customers
+DEMO-051,AU,106,11,11257,4,4,3,443,3,potential loyalists
+DEMO-051,JP,1,6,14386,5,2,4,524,3,potential loyalists
+DEMO-051,SG,246,12,32156,2,4,5,245,4,at risk
+DEMO-052,AU,71,4,3586,4,1,1,411,1,promising
+DEMO-052,JP,155,15,22965,3,5,5,355,5,loyal customers
+DEMO-052,SG,120,5,5608,4,2,2,422,2,potential loyalists
+DEMO-053,AU,211,1,690,2,1,1,211,1,lost
+DEMO-053,JP,57,16,16475,5,5,4,554,4,loyal customers
+DEMO-053,SG,85,12,13287,4,4,3,443,3,potential loyalists
+DEMO-054,AU,29,14,24202,5,4,5,545,4,loyal customers
+DEMO-054,JP,274,3,3862,1,1,1,111,1,lost
+DEMO-054,SG,260,1,3224,2,1,1,211,1,lost
+DEMO-055,AU,218,6,8658,2,2,2,222,2,hibernating
+DEMO-055,JP,43,9,13413,5,3,3,533,3,potential loyalists
+DEMO-055,SG,29,15,26803,5,5,5,555,5,champions
+DEMO-056,AU,92,6,9336,4,2,3,423,2,potential loyalists
+DEMO-056,JP,190,12,8936,3,4,2,342,3,need attention
+DEMO-056,SG,288,5,9546,1,2,3,123,2,lost
+DEMO-057,AU,141,2,1034,3,1,1,311,1,about to sleep
+DEMO-057,JP,337,3,5384,1,1,2,112,1,lost
+DEMO-057,SG,106,10,17167,4,3,4,434,3,potential loyalists
+DEMO-058,AU,260,3,3227,2,1,1,211,1,lost
+DEMO-058,JP,267,7,7847,1,2,2,122,2,lost
+DEMO-058,SG,344,11,16553,1,4,4,144,4,at risk
+DEMO-059,AU,36,9,12538,5,3,3,533,3,potential loyalists
+DEMO-059,JP,204,5,5522,3,2,2,322,2,about to sleep
+DEMO-059,SG,309,9,11947,1,3,3,133,3,at risk
+DEMO-060,AU,43,11,7395,5,4,2,542,3,potential loyalists
+DEMO-060,JP,288,16,17939,1,5,4,154,4,at risk
+DEMO-060,SG,22,6,11976,5,2,3,523,2,potential loyalists
+DEMO-061,AU,176,4,9042,3,1,2,312,1,about to sleep
+DEMO-061,JP,260,15,24516,2,5,5,255,5,at risk
+DEMO-061,SG,162,2,2870,3,1,1,311,1,about to sleep
+DEMO-062,AU,127,1,276,4,1,1,411,1,promising
+DEMO-062,JP,92,13,25355,4,4,5,445,4,loyal customers
+DEMO-062,SG,337,16,25464,1,5,5,155,5,can't lose
+DEMO-063,AU,134,4,7248,4,1,2,412,1,promising
+DEMO-063,JP,15,13,17624,5,4,4,544,4,loyal customers
+DEMO-063,SG,246,10,12764,2,3,3,233,3,at risk
+DEMO-064,AU,253,14,14313,2,4,4,244,4,at risk
+DEMO-064,JP,204,3,7165,3,1,2,312,1,about to sleep
+DEMO-064,SG,211,15,25938,2,5,5,255,5,at risk
+DEMO-065,AU,8,2,6140,5,1,2,512,1,new customers
+DEMO-065,JP,15,16,22841,5,5,5,555,5,champions
+DEMO-065,SG,260,9,15895,2,3,4,234,3,at risk
+DEMO-066,AU,106,12,21259,4,4,5,445,4,loyal customers
+DEMO-066,JP,99,12,22489,4,4,5,445,4,loyal customers
+DEMO-066,SG,29,5,6129,5,2,2,522,2,potential loyalists
+DEMO-067,AU,29,7,8155,5,2,2,522,2,potential loyalists
+DEMO-067,JP,204,3,4920,3,1,2,312,1,about to sleep
+DEMO-067,SG,1,6,4862,5,2,1,521,1,new customers
+DEMO-068,AU,218,13,16181,2,4,4,244,4,at risk
+DEMO-068,JP,169,16,20537,3,5,5,355,5,loyal customers
+DEMO-068,SG,218,15,14906,2,5,4,254,4,at risk
+DEMO-069,AU,267,14,16595,1,4,4,144,4,at risk
+DEMO-069,JP,22,11,19378,5,4,5,545,4,loyal customers
+DEMO-069,SG,106,12,21370,4,4,5,445,4,loyal customers
+DEMO-070,AU,253,12,8784,2,4,2,242,3,at risk
+DEMO-070,JP,36,9,13408,5,3,3,533,3,potential loyalists
+DEMO-070,SG,134,2,3960,4,1,1,411,1,promising
+DEMO-071,AU,267,14,16998,1,4,4,144,4,at risk
+DEMO-071,JP,162,11,18387,3,4,4,344,4,loyal customers
+DEMO-071,SG,155,9,13553,3,3,4,334,3,need attention
+DEMO-072,AU,225,14,24934,2,4,5,245,4,at risk
+DEMO-072,JP,162,8,13178,3,3,3,333,3,need attention
+DEMO-072,SG,302,1,4600,1,1,1,111,1,lost
+DEMO-073,AU,57,7,16502,5,2,4,524,3,potential loyalists
+DEMO-073,JP,288,8,15995,1,3,4,134,3,at risk
+DEMO-073,SG,134,14,15454,4,4,4,444,4,loyal customers
+DEMO-074,AU,169,12,17560,3,4,4,344,4,loyal customers
+DEMO-074,JP,197,1,1310,3,1,1,311,1,about to sleep
+DEMO-074,SG,141,4,8365,3,1,2,312,1,about to sleep
+DEMO-075,AU,120,8,11505,4,3,3,433,3,potential loyalists
+DEMO-075,JP,22,4,6911,5,1,2,512,1,new customers
+DEMO-075,SG,239,7,12616,2,2,3,223,2,hibernating
+DEMO-076,AU,113,14,11703,4,4,3,443,3,potential loyalists
+DEMO-076,JP,246,10,11743,2,3,3,233,3,at risk
+DEMO-076,SG,218,10,14521,2,3,4,234,3,at risk
+DEMO-077,AU,162,5,13541,3,2,3,323,2,about to sleep
+DEMO-077,JP,330,3,950,1,1,1,111,1,lost
+DEMO-077,SG,57,14,18951,5,4,5,545,4,loyal customers
+DEMO-078,AU,204,2,2345,3,1,1,311,1,about to sleep
+DEMO-078,JP,134,5,5287,4,2,2,422,2,potential loyalists
+DEMO-078,SG,43,12,13977,5,4,4,544,4,loyal customers
+DEMO-079,AU,134,14,15466,4,4,4,444,4,loyal customers
+DEMO-079,JP,330,15,19066,1,5,5,155,5,can't lose
+DEMO-079,SG,302,16,21889,1,5,5,155,5,can't lose
+DEMO-080,AU,197,4,3431,3,1,1,311,1,about to sleep
+DEMO-080,JP,64,11,13865,5,4,4,544,4,loyal customers
+DEMO-080,SG,330,10,15958,1,3,4,134,3,at risk

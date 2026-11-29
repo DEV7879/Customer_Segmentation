@@ -1,4 +1,5 @@
 import csv
+import json
 import shutil
 import subprocess
 import sys
@@ -11,6 +12,7 @@ import pandas as pd
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "code"))
+from build_demo import build_demo
 from rfm import SEGMENTS, load_sales, segment_customers
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +39,11 @@ class RfmCommandTests(unittest.TestCase):
                 read_profiles(checkout / "output/rfm_asia.csv"),
                 read_profiles(ROOT / "output/rfm_asia.csv"),
             )
+            metadata = checkout / "output/rfm_asia.csv.metadata.json"
+            self.assertEqual(
+                json.loads(metadata.read_text(encoding="utf-8")),
+                json.loads((ROOT / "output/rfm_asia.csv.metadata.json").read_text(encoding="utf-8")),
+            )
 
     def test_custom_paths_keep_customer_country_pairs_separate(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -62,6 +69,26 @@ class RfmCommandTests(unittest.TestCase):
                 ["007", "JP", "8", "1", "40.00"],
                 ["007", "KR", "1", "2", "90.00"],
             ])
+            metadata = json.loads((directory / "profiles.csv.metadata.json").read_text(encoding="utf-8"))
+            self.assertEqual(metadata, {
+                "latest_sales_week": "2020-01-13",
+                "window_start": "2019-01-14",
+                "window_cutoff_exclusive": "2020-01-14",
+            })
+
+
+class SyntheticDemoTests(unittest.TestCase):
+    def test_demo_regenerates_without_historical_ids(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / "rfm_demo.csv"
+            build_demo(output)
+            profiles = read_profiles(output)
+            self.assertEqual(profiles, read_profiles(ROOT / "output/demo/rfm_demo.csv"))
+            self.assertEqual(len(profiles) - 1, 240)
+            self.assertTrue(all(row[0].startswith("DEMO-") for row in profiles[1:]))
+            metadata = output.with_name(output.name + ".metadata.json")
+            expected = ROOT / "output/demo/rfm_demo.csv.metadata.json"
+            self.assertEqual(metadata.read_text(encoding="utf-8"), expected.read_text(encoding="utf-8"))
 
 
 class SalesValidationTests(unittest.TestCase):
