@@ -1,26 +1,43 @@
 # Customer Segmentation
 
-Use recency, frequency, and monetary value to identify customer-country profiles for outreach. The **synthetic demo** includes 240 generated profiles across three markets and uses the same scoring code as the historical analysis. [Open the synthetic Power BI demo](output/demo/customer_segmentation_demo.pbix)
+**Which customers should a sales team contact first?** This project turns sales records into an outreach list. Python scores customers on how recently they ordered, how often they ordered, and how much they spent. Power BI lets a sales team filter those groups and see which customers to contact first.
 
-# Table of Contents
+The **synthetic demo** covers 240 generated profiles across three markets and uses the same scoring pipeline as the historical analysis. On **Customer Segmentation**, select **JP** for Country and **at risk** for Segment to see **13 profiles**. Sort **Net revenue** descending to prioritize outreach. Switch to **RFM analysis** to see how recently and frequently those profiles ordered. Both filters carry over. [Open the synthetic Power BI demo](output/demo/customer_segmentation_demo.pbix)
 
-[Introduction](#introduction) <br>
-[Methodology](#methodology) <br>
-[Requirements](#requirements) <br>
-[Front-end](#front-end) <br>
-[Conclusions](#conclusions) <br>
-[References](#references) <br>
-[Sharing review](#sharing-review)
+![Synthetic Power BI dashboard filtered to Japan and the at-risk segment, showing 13 profiles and their net revenue](media/synthetic-outreach.png)
 
-# Introduction
+## What you can do with it
 
-Sales teams can use RFM scoring to prioritize customers based on when they last ordered, how often they ordered, and their net spending. This project adapts the original customer segmentation analysis by Daniel Isidro into a reproducible Python pipeline and a Power BI outreach report. [Original project](https://github.com/daniel-isidro/customer_segmentation)
+- **Build an outreach list.** Filter by country and segment, then review customer profiles ranked by net revenue.
+- **Compare customer groups.** See typical order recency and net revenue, average order frequency, and each segment’s share of profiles.
+- **Check how current the results are.** See the sales window and the report refresh time separately.
 
-# Methodology
+## What I built
 
-Using a dataset that contains **sales orders** in a period of time, we will use **Python** to obtain the **frequency, recency** and **monetary** values in the last 365 days per customer. Later with those values we will give **R, F, and M scores** to each customer, that will allow us to cluster them in different **segments**.
+- Extracted the original notebook workflow into a reusable Python command with input validation, an explicit scoring window, and tests that reproduce the historical export of 16,569 profiles.
+- Reworked the Power BI charts to show RFM measures and corrected the profile counts so the same customer ID can represent separate profiles in different countries.
+- Built a reproducible synthetic dataset and a separate demo report for portfolio use.
 
-# Requirements
+The original RFM analysis and dashboard were created by Daniel Isidro. [Upstream project](https://github.com/daniel-isidro/customer_segmentation)
+
+## What I verified
+
+- Reproduced **16,569 customer-country profiles** across **18 countries** from the historical sales file.
+- Checked profile counts and net revenue against the CSV across **168 country-and-segment groups** in Power BI, with zero mismatches.
+- Verified that the portfolio demo contains **240 synthetic profiles and zero historical customer IDs**.
+
+## What I learned
+
+- **Define what one row represents.** A customer ID can appear in more than one country. Counting customer-country profiles keeps those records distinct.
+- **Check what each chart measures.** Counting filled values answers how many records have data. Median recency and average order frequency answer how customers behave.
+- **Make the analysis reproducible.** An explicit scoring date and regression tests make it possible to rerun the analysis and see whether a code change shifted the results.
+- **Review the data before sharing.** A report can still contain customer-level rows after names are removed. A synthetic demo lets visitors try the same workflow with generated records.
+
+## How it works
+
+`Sales records → Validate and score in Python → Export profiles and scoring dates → Refresh Power BI`
+
+## Run the Python pipeline
 
 The batch command was tested on Python 3.14.4 on Windows with the versions in [requirements.txt](requirements.txt). From the repository root in PowerShell, create a virtual environment and install the batch dependencies:
 
@@ -48,7 +65,7 @@ Run the regression tests with `.venv\Scripts\python.exe -m unittest discover -s 
 - The output includes customer-country pairs with activity in the window. The **lost** segment contains low-scoring profiles within that population. Customers with no in-window rows are absent. A win-back list for those customers needs a historical customer list and an explicit inactivity rule.
 - Quintiles are calculated across all customer-country pairs. Equal metric values receive equal scores, which can leave score buckets uneven. The combined frequency and monetary score rounds down before the segment lookup. Verify that revenue is in a common currency before using global monetary comparisons across markets.
 
-# Front-end
+## Power BI dashboard
 
 The **Customer Segmentation** page shows profile counts, each segment's share of profiles in the selected market, net revenue, and a customer outreach list. The **RFM analysis** page compares segments using median days since last order, average orders per profile, and median net revenue per profile. Revenue is shown in source units because the input has no currency field. Both pages show the latest included sales week, scoring window, and the separate UTC model refresh time.
 
@@ -60,9 +77,7 @@ The **Customer Segmentation** page shows profile counts, each segment's share of
 
 The bundled reports contain the parameterized queries for [customer profiles](output/rfm.pq) and [freshness metadata](output/report_metadata.pq). If the companion file is unavailable, the sales date fields are blank and the refresh time still appears. Regenerate the synthetic inputs with `.venv\Scripts\python.exe code/build_demo.py`.
 
-### User Manual
-
-In the synthetic demo, choose **JP** for Country and **at risk** for Segment. The outreach list shows 13 synthetic profiles in descending order of net revenue. Open **RFM analysis** to see how recently and frequently those profiles ordered. The slicers carry over to that page. The historical report also includes a **Reference** page with segment definitions.
+The historical report also includes a **Reference** page with segment definitions.
 
 ## Sharing review
 
@@ -70,11 +85,7 @@ In the synthetic demo, choose **JP** for Country and **at risk** for Segment. Th
 - The historical sales CSV, RFM CSV, PBIX, and legacy screenshots contain customer-level identifiers or financial figures. The upstream project mentions removing names and contact details, but the source repository did not identify a license or confirm redistribution rights. These historical artifacts and the repository are already public. Confirm clearance with the data owner before further sharing. If clearance is unavailable, ask the repository owner to restrict access and address existing copies and Git history. [Upstream project](https://github.com/daniel-isidro/customer_segmentation)
 - Visual export is disabled in the reports. A downloaded historical PBIX still contains the full imported model. For sharing by country, use a restricted Power BI workspace, assign users to tested row-level security roles as Viewers, and review Build, download, and export permissions with the workspace owner. Test using a Viewer account for each market before distributing real data. This repository does not assign organizational users or configure a Power BI service workspace. [Microsoft Power BI row-level security](https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security)
 
-# Conclusions
-
-RFM gives sales teams a repeatable way to prioritize outreach. The workflow combines a tested scoring pipeline with a report that lets users inspect profiles by market and segment.
-
-# References
+## References
 
 [**Guillaume Martin** - RFM Segmentation with Python](https://guillaume-martin.github.io/rfm-segmentation-with-python.html)
 
